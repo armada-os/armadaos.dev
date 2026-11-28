@@ -1,15 +1,14 @@
+# Updating Armada
 
-Armada can update itself in place, with no reflash and no need to redownload
-games. Choose an update channel and trigger the update from Steam's system
-settings:
+Armada updates itself in place, with no reflash and no need to redownload
+games. Check for and install updates from Steam's system settings.
 
-- **Beta** is recommended for normal use. It receives builds after they have
-  been through release testing.
-- **Preview** is the bleeding edge channel. It follows the latest commits on
-  `main` and may contain changes that are incomplete or have received little
-  on device testing.
+## Update Channels
 
-!!! warning
+- **Beta** is recommended for most people. Builds go through release testing
+  first.
+- **Preview** gets the latest development changes first, but can be unstable.
 
-    Over-the-air updates are new and still being validated. You may need to reflash
-    if an update fails.
+To switch to Preview, turn on **Developer Mode** in Steam's settings, then turn
+on **Show Advanced Update Channels** under **Developer**. Choose **Preview** as
+your update channel. Switch back to Beta the same way.

@@ -60,7 +60,7 @@ gaming handhelds.
     <div>
       <strong>Support for Your Favorite Handhelds</strong>
       <p>
-        More than 25 handhelds from AYN, Retroid, and AYANEO are supported and tested.
+        More than 25 handhelds from AYN, Retroid, AYANEO, KONKR, and MANGMI are supported.
       </p>
     </div>
   </li>
@@ -139,7 +139,7 @@ gaming handhelds.
 -   **Get started**
 
     Confirm that your handheld is supported, prepare an SD card, and install
-    Armada safely.
+    Armada.
 
     [Read the installation guide](getting-started/flashing-to-an-sd-card.md)
 

@@ -1,27 +1,30 @@
-## Overview
+# Switching to Android and Uninstalling
 
-To remove or reinstall an internal install, you can use the ROCKNIX ABL.
+## Start Android Instead of Armada
+
+1. Power off, then hold **VOL-** while powering on to open the boot menu.
+2. Use **VOL-** and **VOL+** to move and **POWER** to select:
+    - Set **Boot mode** to **Android**.
+    - Select **Start**.
+
+    ![The OpenABL boot menu with Boot mode selected](../assets/images/getting-started/abl-switch-boot-mode.jpg){ width="600" }
+
+Android keeps starting until you set **Boot mode** back to **Linux**.
 
 ## Uninstall Armada
 
-1. **Enter the bootloader.** Power off, then hold **VOL-** while powering on to enter the bootloader.
+This removes Armada from internal storage.
 
-2. **Select Uninstall CFW Option.** Use **VOL-** or **VOL+** to change options until **Uninstall CFW** is selected, then press the **POWER** button to bring up the uninstall confirmation prompt.
+!!! warning
 
-  ![OpenABL - Select Uninstall Option](../assets/images/getting-started/abl-select-uninstall.jpg){ width="600" }
+    Uninstalling also erases all Android apps and data. Android itself stays
+    installed.
 
-3. **Confirm CFW Uninstall.** Use **VOL-** or **VOL+** to change the option to **Uninstall**, then press the **POWER** button to start the process.
+1. Power off, then hold **VOL-** while powering on to open the boot menu.
+2. Select **Uninstall CFW**.
 
- ![OpenABL - Confirm Uninstall](../assets/images/getting-started/abl-confirm-uninstall.jpg){ width="600" }
+    ![The Uninstall CFW option in the OpenABL boot menu](../assets/images/getting-started/abl-select-uninstall.jpg){ width="600" }
 
-## Change Boot Mode
+3. Choose **Uninstall** to confirm.
 
-To switch the boot mode back to Android, you can use OpenABL.
-
-1. **Enter the bootloader.** Power off, then hold **VOL-** while powering on to enter the bootloader.
-
-2. **Switch Boot Mode.** Use **VOL-** or **VOL+** to select the **Boot mode** option, then press the **POWER** button to change options until the **Boot mode** says **Android**.
-
-  ![OpenABL - Switch Boot Mode](../assets/images/getting-started/abl-switch-boot-mode.jpg){ width="600" }
-
-3. **Restart the device** Navigate to either the **Start** or **Power off** option to complete the change.
+    ![The OpenABL uninstall confirmation](../assets/images/getting-started/abl-confirm-uninstall.jpg){ width="600" }

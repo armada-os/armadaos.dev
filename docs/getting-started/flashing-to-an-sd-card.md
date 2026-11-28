@@ -1,92 +1,91 @@
-## Overview
+---
+hide:
+  - toc
+---
 
-Armada provides you the option to install entirely to a SD card.
+# Run from an SD Card
 
-Once it is running, you can optionally install it to internal storage so it boots without the card (see [Install to Internal Storage](./install-to-internal-storage.md)).
+Armada runs from an SD card, so Android stays on your handheld and you can
+switch between them at any time. Setup takes five steps.
 
-## Steps
-1. Download the latest `armada-YYYYMMDD.img.gz` from the [Downloads page](../../downloads/)
+<div class="armada-steps" markdown>
 
-2. Flash the downloaded image to a 64GB or larger SD card (A2 speed for best results).
+1. [**Download** *On your PC*](#download)
+2. [**Flash the SD card** *On your PC*](#flash)
+3. [**Install the boot menu** *In Android*](#boot-menu)
+4. [**Start Armada** *In the boot menu*](#start)
+5. [**Set up Steam** *In Armada*](#steam)
 
-    !!! note
+</div>
 
-        Common flashing tools include [Balena Etcher](https://www.balena.io/etcher/), [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/). If you're skilled with the command line, `dd` works fine too.
+**You'll need** a [supported handheld](../devices/supported-devices.md), a
+64 GB or larger SD card (A2 recommended), and a PC with an SD card reader.
 
-3. Flash OpenABL for your device.
+## Download { #download .armada-step }
 
-    - Insert the SD card, boot into Android, and copy the `openabl` folder to
-      the root of your internal storage.
+Download the latest `armada-YYYYMMDD.img.gz` from the
+[Downloads page](../downloads/index.md). The same image works on every
+supported handheld.
 
-    - Identify your SoC from [Supported Devices](../devices/supported-devices.md) (`SM7750`, `SM8250`, `SM8550`, `SM8650`, or `SM8750`).
+## Flash the SD card { #flash .armada-step }
 
-        !!! warning
+1. Insert your SD card into your PC.
+2. Open [Balena Etcher](https://www.balena.io/etcher/) or
+   [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and choose the
+   image you downloaded.
+3. Choose your SD card and start flashing. This erases the card.
 
-            Flashing the wrong SoC's ABL can brick the device, so match it
-            carefully.
+## Install the boot menu { #boot-menu .armada-step }
 
-    - Open **Android Settings** and find your device's built-in root script tool.
-      On Retroid devices, the path is **Handheld Settings** > **Advanced** >
-      **Run script as Root**.
+This installs OpenABL, a boot menu that lets you pick Android or Armada when
+your handheld starts. You only do this once.
 
-        ![The Run script as Root option in Android's Handheld Settings on a Retroid Pocket Nova](../assets/images/getting-started/android-run-script-as-root.png){ width="600" }
+!!! warning "Check your handheld's SoC first"
 
-        !!! note
+    Look up your handheld in [Supported Devices](../devices/supported-devices.md)
+    and note its SoC, such as `SM8550`. You'll use the folder with that name.
+    Flashing the wrong one can soft brick your handheld, leaving it unable to
+    start until it's restored using a PC.
 
-            Menu names vary by manufacturer. Look in your device-specific settings
-            for an option named **Run script as Root**, **Root Script**, or similar.
+1. Put the SD card in your handheld and start Android.
+2. Copy the `openabl` folder from the SD card to the top level of your
+   handheld's internal storage.
+3. Open **Run script as Root**:
+    - **Retroid / MANGMI:** **Settings** > **Handheld Settings** > **Advanced**
+    - **AYN:** **Settings** > **Handheld Settings**
+    - **AYANEO / KONKR:** **AYASettings** > **Device**
+4. Run `backup_abl.sh` from your SoC's folder, for example `openabl/SM8550`.
+    - *Recommended:* copy the two files it saves in that folder, `abl_a.img`
+      and `abl_b.img`, to your PC.
+5. Run `flash_abl.sh` from the same folder.
 
-            *Thanks Bob*{ .root-script-easter-egg }
+## Start Armada { #start .armada-step }
 
-    - Choose the option to select a script, browse to your SoC's subfolder on
-      internal storage (for example, `openabl/SM8550`), and select
-      `backup_abl.sh`.
+1. Power off your handheld, then hold **VOL-** while powering it on. On the
+   AYANEO Pocket DMG, hold the `...` button instead.
+2. In the boot menu, use **VOL-** and **VOL+** to move and **POWER** to select:
+    - Set **Device model** to your handheld.
+    - Set **Boot mode** to **Linux**.
+    - Select **Start**.
 
-    - Copy the backup (`abl_a.img` and `abl_b.img`, written into your SoC subfolder)
-      to your PC for safekeeping.
+    ![The OpenABL boot menu with Boot mode set to Linux](../assets/images/getting-started/abl-switch-boot-mode.jpg){ width="600" }
 
-    - Return to the root script tool and select `flash_abl.sh` from the same
-      subfolder to flash the new ABL.
+The menu remembers your choices, so Armada starts on its own from now on.
 
-4. Boot from SD and set your device model and boot mode.
+??? tip "Retroid Pocket 5 or Flip 2 screen stays black?"
 
-    - Reboot holding your device's bootloader key to enter the ABL menu. For most
-      devices, this is VOL-.
+    These handhelds shipped with two different screens. Open the boot menu
+    again and choose the **Visionox** version of your model.
 
-        !!! note "AYANEO Pocket DMG"
+## Set up Steam { #steam .armada-step }
 
-            Hold the `...` button above the volume wheel instead of VOL-. See the
-            [AYANEO Pocket DMG device page](../devices/ayaneo/pocket-dmg.md) for
-            device-specific notes.
+When Steam appears, follow the setup to choose your language and
+connect to Wi-Fi, then sign in.
 
-    - In the ABL menu (navigate with VOL-/+, select with POWER):
+**You're done.** Armada is running from your SD card.
 
-        - Set your device model
-        - Toggle boot mode to Linux
-        - Choose Start to exit
+## What's next
 
-        !!! warning "Retroid Pocket 5 and Pocket Flip 2 panel variants"
-
-            Retroid has shipped these devices with two different display panels,
-            with no reliable external way to tell them apart. Select the standard
-            device model first. If Armada boots but the screen remains black,
-            restart while holding VOL- and select the same model's **Visionox**
-            entry instead. This changes the device tree used at boot and does not
-            require flashing the ABL again.
-
-5. Wait for Steam first-run setup.
-
-    !!! note
-
-        After the intro animation, the display may be black for up to 60 seconds
-        before Steam appears. This is expected on the current SD card boot path.
-
-    Eventually you will see Steam first-run where you can configure your
-    language, timezone, and Wi-Fi. At the end Steam will restart again, and
-    you may see another 60 seconds of black before the login screen appears.
-
-Proceed to [Install to Internal Storage](./install-to-internal-storage.md) if you would like.
-
-!!! note
-
-    If you are an experienced user and know your way around Linux, you may want to try the bleeding-edge of features offered by Armada. Preview OS images are also available, which offer new features at the cost of system stability. See **[Preview Images](./preview-images.md)**.
+- [Install to internal storage](./install-to-internal-storage.md)
+- [Keep Armada up to date](./updating.md)
+- [Learn your way around Armada](../using-armada/index.md)

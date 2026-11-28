@@ -28,18 +28,24 @@ theme:
     - content.code.copy
     - content.tooltips
 
+# Redirect stubs for pages that moved
+not_in_nav: |
+  /devices/ayaneo/index.md
+  /devices/ayaneo/pocket-dmg.md
+  /devices/ayn/index.md
+  /devices/konkr/index.md
+  /devices/retroid/index.md
+  /getting-started/preview-images.md
+
 nav:
   - Home: index.md
-  - Downloads: downloads/index.md
   - Getting Started:
-      - Flash to an SD Card: getting-started/flashing-to-an-sd-card.md
-      - Preview Images: getting-started/preview-images.md
+      - Run from an SD Card: getting-started/flashing-to-an-sd-card.md
       - Install to Internal Storage: getting-started/install-to-internal-storage.md
-      - Updating: getting-started/updating.md
-      - Uninstalling and Restoring Android: getting-started/uninstalling-and-restoring-android.md
-  - Devices:
-      - Supported Devices: devices/supported-devices.md
-      - Pocket DMG: devices/ayaneo/pocket-dmg.md
+      - Updating Armada: getting-started/updating.md
+      - Switching to Android and Uninstalling: getting-started/uninstalling-and-restoring-android.md
+  - Downloads: downloads/index.md
+  - Devices: devices/supported-devices.md
   - Using Armada:
       - Overview: using-armada/index.md
       - Armada Control: using-armada/armada-control.md
@@ -120,6 +126,7 @@ markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
+  - pymdownx.details
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
