@@ -51,8 +51,9 @@ your handheld starts. You only do this once.
 2. Copy the `openabl` folder from the SD card to the top level of your
    handheld's internal storage.
 3. Open **Run script as Root**:
+    - **AYN:** **Settings** > **Odin Settings** or **Thor Settings**, near the
+      bottom
     - **Retroid / MANGMI:** **Settings** > **Handheld Settings** > **Advanced**
-    - **AYN:** **Settings** > **Handheld Settings**
     - **AYANEO / KONKR:** **AYASettings** > **Device**
 4. Run `backup_abl.sh` from your SoC's folder, for example `openabl/SM8550`.
     - *Recommended:* copy the two files it saves in that folder, `abl_a.img`
