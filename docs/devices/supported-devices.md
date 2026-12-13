@@ -60,5 +60,6 @@ isn't recommended or supported. Use the 8 GB model.
 | Retroid Pocket Mini | SM8250 |
 | Retroid Pocket Mini V2 | SM8250 |
 | Retroid Pocket Duo | SM7750 |
+| Retroid Pocket Duo Lite Plus | SM7750 |
 | Retroid Pocket 6 | SM8550 |
 | Retroid Pocket Nova | SM8550 |
